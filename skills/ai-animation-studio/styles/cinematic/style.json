@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cinematic",
+  "name": "Cinematic Stylized 3D",
+  "command": "/animation-cinematic",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Dramatic filmic 3D direction combining warm/cool color contrast, rim-lit silhouettes, foreground depth framing, and dynamic follow camera.",
+  "notes": "Cahaya tepi, warna hangat dan dingin yang terpisah.",
+  "evidence": "static",
+  "defaults": {
+    "material": "satin",
+    "lighting": "sunset",
+    "camera": "follow",
+    "motion": "natural"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "smooth",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 0,
+      "rodSides": 0,
+      "faceForwardOffset": 0,
+      "detailAccents": ["cinematic-foreground-foliage"]
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Atmospheric stylized animated-film aesthetic with strong warm-key vs cool-shadow separation, rim-lit silhouettes, and intentional foreground framing.",
+    "characterDesign": "Expressive stylized hero silhouettes with warm accent elements that catch sunset rim lighting cleanly.",
+    "geometryRules": "Smooth rounded volumes paired with layered foreground framing silhouettes near the camera edges (never blocking hero faces).",
+    "materialPreferences": "Satin finish (roughness ~0.36, metalness ~0.08) to catch warm sunset rim highlights and atmospheric reflections.",
+    "textureDirection": "Clean color separation with subtle atmospheric fog (`sky.fog` 0.01-0.04) creating depth between midground and horizon.",
+    "colorPalette": ["#FFAB6A", "#FFB795", "#24735F", "#182940", "#C786B4"],
+    "lightingPreferences": "Warm sunset directional key light paired with cool twilight fill and strong rim accent (`edge >= 1.8`).",
+    "environmentGuidance": "Always compose distinct foreground framing props, midground hero stage, and misty deep background landmarks.",
+    "cameraPreferences": "Dynamic tracking follow camera sweeping through foreground depth parallax.",
+    "animationBehavior": "Fluid, grounded filmic arcs with clear anticipation and expressive silhouette staging.",
+    "motionCharacteristics": "Smooth natural ease-in-out curve (engine motion: natural).",
+    "performanceConsiderations": "Keep exponential fog lightweight and avoid excessive foreground geometry density near the camera lens.",
+    "visualQaGuidance": "Check foreground framing elements carefully so they frame edges without triggering hero occlusion or excessive darkening.",
+    "examples": [
+      "/animation-cinematic Create a 25-second atmospheric journey of a lantern-bearer crossing a misty forest.",
+      "/animation-cinematic Buatkan animasi kucing astronot menatap matahari terbit di bukit selama 20 detik."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Smooth beveled geometry and built-in foreground framing foliage accent in build_glb.py",
+      "Satin PBR material preset (roughness 0.36, metalness 0.08)",
+      "Warm/cool sunset lighting palette, exponential fog support, and dynamic follow camera in world.tsx",
+      "Natural ease-in-out motion curve in world.tsx"
+    ],
+    "agentGuided": [
+      "Warm-key vs cool-shadow environment recipe lighting (`key`, `fill`, `rim`, `sky.fog`)",
+      "Intentional foreground/midground/background depth layering in recipes",
+      "Filmic blocking and dramatic silhouette contrast"
+    ],
+    "plannedForV172": [
+      "ACES filmic bloom and subtle vignette post-processing pass",
+      "Volumetric light shafts / atmospheric god-ray cards",
+      "Cinematic camera depth-of-field and Dutch/dolly-zoom presets"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

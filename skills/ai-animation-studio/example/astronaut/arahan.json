@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "request": {
+    "idea": "Orbi mendarat di bulan dengan kapsul Luna dan mencoba gravitasi rendah.",
+    "mode": "advanced",
+    "style": "miniature",
+    "cast": "mascot",
+    "quality": "full",
+    "seconds": 10,
+    "voice": "silent",
+    "ratio": "9:16",
+    "fps": 30,
+    "camera": "push",
+    "lighting": "cool"
+  },
+  "direction": {
+    "style": "miniature",
+    "name": "Premium Miniature",
+    "cast": "mascot",
+    "material": "satin",
+    "lighting": "cool",
+    "camera": "push",
+    "motion": "natural",
+    "notes": "Tekstur maket, sambungan kecil, jalur gerak bersih.",
+    "evidence": "demo"
+  },
+  "video": {
+    "seconds": 10,
+    "quality": "full",
+    "ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 300
+  },
+  "audio": {
+    "voice": "silent",
+    "captions": "none"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "role": "hook",
+      "startFrame": 0,
+      "endFrame": 59,
+      "maxWords": 0
+    },
+    {
+      "id": 2,
+      "role": "action",
+      "startFrame": 60,
+      "endFrame": 179,
+      "maxWords": 0
+    },
+    {
+      "id": 3,
+      "role": "payoff",
+      "startFrame": 180,
+      "endFrame": 299,
+      "maxWords": 0
+    }
+  ]
+}

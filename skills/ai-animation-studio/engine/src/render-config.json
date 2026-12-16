@@ -1,0 +1,12 @@
+{
+  "profileId": "balanced",
+  "concurrency": 2,
+  "previewMaxSide": 360,
+  "jpegQuality": 92,
+  "shadows": true,
+  "shadowMapSize": 1024,
+  "antialias": true,
+  "geometryDetail": "medium",
+  "particleScale": 1,
+  "gl": "angle"
+}

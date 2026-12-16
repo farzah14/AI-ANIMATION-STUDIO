@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "strict":true,"skipLibCheck":true,"target":"ES2022","lib":["es2022","dom"],
+    "module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","esModuleInterop":true,"resolveJsonModule":true
+  },
+  "include":["src","remotion.config.ts"]
+}

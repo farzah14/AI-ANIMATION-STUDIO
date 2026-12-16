@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "paper",
+  "name": "Papercraft",
+  "command": "/animation-paper",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Layered paper-theater and pop-up diorama look with compressed Z-depth cutouts, faceted folds, ultra-matte paper finish, and stepped motion.",
+  "notes": "Lapisan tipis, lipatan dan bayangan antarlapis.",
+  "evidence": "static",
+  "defaults": {
+    "material": "paper",
+    "lighting": "warm",
+    "camera": "isometric",
+    "motion": "stepped"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "faceted",
+      "depthScale": 0.16,
+      "bevelRatio": 0.48,
+      "bevelSteps": 1,
+      "rodSides": 8,
+      "faceForwardOffset": 0,
+      "detailAccents": []
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Handcrafted layered paper-theater and pop-up book aesthetic where characters and scenery read as thin folded cutouts casting crisp inter-layer shadows.",
+    "characterDesign": "Layered flat-front cutout silhouettes; keep key facial features forward-facing since engine compresses actor Z-depth to 0.16x.",
+    "geometryRules": "Engine applies 0.16 Z-depth compression and faceted 1-step edges on actors. Stage overlapping props across distinct Z planes for clear layered depth.",
+    "materialPreferences": "Ultra-matte paper finish (roughness ~0.98, metalness 0) preventing plastic sheen.",
+    "textureDirection": "Warm craft-paper color palettes with crisp directional shadow separation between paper planes.",
+    "colorPalette": ["#FFF4D9", "#F39877", "#8AC3BB", "#F2BE70", "#374F64"],
+    "lightingPreferences": "Warm directional side/top lighting to cast distinct shadows between stacked paper layers.",
+    "environmentGuidance": "Compose scenery in theatrical depth slices (foreground cutout frame, midground props, background paper hills).",
+    "cameraPreferences": "Isometric or shallow angled framing showcasing depth separation between paper layers without turning cutouts edge-on.",
+    "animationBehavior": "Structured pop-up theatrical movement with crisp turns kept within ±35 degrees so thin cutouts remain readable.",
+    "motionCharacteristics": "Quantized 12-step stop-motion curve (engine motion: stepped).",
+    "performanceConsiderations": "Faceted thin geometry renders fast; keep shadows enabled (Balanced/High) when possible for inter-layer depth.",
+    "visualQaGuidance": "Avoid rotating paper actors 90 degrees edge-on to the camera; check layered shadow readability and clear overlap margins.",
+    "examples": [
+      "/animation-paper Buat animasi perjalanan setetes air selama 30 detik.",
+      "/animation-paper Create a 15-second pop-up storybook about a paper boat crossing a pond."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "0.16x Z-depth cutout compression on actors in build_glb.py via engine.geometry.depthScale",
+      "Faceted 1-step fold geometry and 8-sided rods in build_glb.py",
+      "Ultra-matte paper PBR finish (roughness 0.98, metalness 0.0)",
+      "Warm lighting palette, isometric camera, and 12-step stepped motion in world.tsx"
+    ],
+    "agentGuided": [
+      "Front-facing layered silhouette design suited to thin cutout depth",
+      "Theatrical multi-plane Z-staging (foreground/midground/background slices)",
+      "Controlled yaw angles (±35 deg) keeping paper faces readable"
+    ],
+    "plannedForV172": [
+      "Fibrous paper grain bump/roughness texture across actors and terrain",
+      "Pop-up hinge fold-in animation transitions between shots",
+      "Cut-edge white paper rim thickness accent"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

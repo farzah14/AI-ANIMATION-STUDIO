@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cel",
+  "name": "Cel-Shaded 3D",
+  "command": "/animation-cel",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Stylized comic/anime 3D look using Three.js MeshToonMaterial stepped shading, bold solid colors, follow camera, and lively spring motion.",
+  "notes": "Kontur tinta dan dua tingkat bayangan.",
+  "evidence": "static",
+  "defaults": {
+    "material": "toon",
+    "lighting": "day",
+    "camera": "follow",
+    "motion": "spring"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "smooth",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 0,
+      "rodSides": 0,
+      "faceForwardOffset": 0,
+      "detailAccents": ["cel-ink-visor"]
+    },
+    "rendering": {
+      "shader": "toon",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Bold graphic cartoon/anime 3D aesthetic with clean two-tone shadow bands, saturated solid colors, and expressive silhouettes.",
+    "characterDesign": "High-contrast expressive faces, oversized readable features, and distinct ink-dark accents (`#182940`) to frame bright hero colors.",
+    "geometryRules": "Clean rounded shapes with strong silhouette breaks so stepped toon shading reads cleanly from every angle.",
+    "materialPreferences": "Engine replaces mesh materials with Three.js MeshToonMaterial for crisp banded cartoon shading.",
+    "textureDirection": "Pure flat graphic color blocks; avoid muddy low-contrast greys.",
+    "colorPalette": ["#FF635E", "#FFE135", "#25B7D9", "#FFF4D9", "#182940"],
+    "lightingPreferences": "Bright crisp daylight directional key light to create sharp toon shadow separation.",
+    "environmentGuidance": "Clean simplified background landmarks with bold value grouping so characters pop immediately.",
+    "cameraPreferences": "Dynamic subject-tracking follow camera keeping hero expressions clear and centered.",
+    "animationBehavior": "Punchy, expressive comic timing with lively waves, spins, and bouncy landings.",
+    "motionCharacteristics": "Elastic spring overshoot curve (engine motion: spring).",
+    "performanceConsiderations": "MeshToonMaterial is very light on WebGL fragment shaders and runs smoothly on integrated GPUs.",
+    "visualQaGuidance": "Verify character color separation from background bands and clear facial readability during rapid gestures.",
+    "examples": [
+      "/animation-cel Create a 15-second comic adventure of a speedy delivery courier dodging rain.",
+      "/animation-cel Buatkan animasi robot kecil berteman dengan burung kuning selama 20 detik."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Three.js MeshToonMaterial shader conversion in world.tsx driven by engine.rendering.shader='toon'",
+      "Built-in ink-dark visor contrast accent in build_glb.py",
+      "Daylight lighting palette and follow camera tracking in world.tsx",
+      "Spring overshoot motion curve in world.tsx"
+    ],
+    "agentGuided": [
+      "Bold high-contrast graphic color palettes and clean value grouping",
+      "Expressive character silhouettes and dark-ink accent trims in recipes",
+      "Energetic comic gesture beats and payoff poses"
+    ],
+    "plannedForV172": [
+      "Inverted-hull or screen-space silhouette ink outline pass",
+      "Custom 2-step / 3-step DataTexture toon gradient ramp",
+      "Comic halftone / speedline visual effect accents"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

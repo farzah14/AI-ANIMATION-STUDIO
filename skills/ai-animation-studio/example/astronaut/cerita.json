@@ -1,0 +1,12 @@
+{
+  "title":"Uji aset • Orbi dan Kapsul",
+  "scene":{"environment":"studio","actors":[
+    {"id":"Orbi","kind":"custom","model":"kucing-orbit","position":[-0.97,0,0.24],"scale":1.07,"color":"#FF8520"},
+    {"id":"Luna","kind":"custom","model":"kapsul-biru","position":[1.16,0,0.04],"scale":0.87,"color":"#1667C1"}
+  ]},
+  "shots":[
+    {"id":1,"narration":"","action":"Orbi melambai dan mengangkat ekor. Sirip wahana membuka.","camera":"Bingkai penuh dari depan.","cue":{"target":[0,1.24,0],"width":3.06,"moves":{"Orbi":{"to":[-0.97,0,0.24],"yaw":22,"gesture":"wave","pose":{"Tail":[0,10,-25]}},"Luna":{"to":[1.16,0,0.04],"pose":{"FinL":[0,0,-30],"FinR":[0,0,30]}}},"effect":"none","mood":"playful","sound":"pop"}},
+    {"id":2,"narration":"","action":"Kapsul terangkat. Orbi menengadah dan memutar ekor.","camera":"Tetap dari depan.","cue":{"target":[0,1.24,0],"width":3.06,"moves":{"Orbi":{"to":[-0.74,0,0.24],"pose":{"Head":[-15,30,8],"Tail":[0,-28,12],"LeftArm":[0,0,-58]}},"Luna":{"to":[1.07,0.78,0.04],"yaw":-54,"tilt":-10}},"effect":"spark","source":"Luna","mood":"playful","sound":"whoosh"}},
+    {"id":3,"narration":"","action":"Kapsul mendarat dan melipat sirip. Orbi melompat dan kembali menghadap kamera.","camera":"Tetap hingga kedua telapak kaki terlihat.","cue":{"target":[0,1.24,0],"width":3.06,"moves":{"Orbi":{"to":[-0.86,0,0.24],"jump":0.45,"pose":{"Head":[0,0,0],"Tail":[0,0,0],"LeftArm":[0,0,0]}},"Luna":{"to":[1.16,0,0.04],"pose":{"FinL":[0,0,0],"FinR":[0,0,0]}}},"effect":"none","mood":"playful","sound":"chime"}}
+  ]
+}

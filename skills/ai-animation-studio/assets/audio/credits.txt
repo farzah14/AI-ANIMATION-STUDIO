@@ -1,0 +1,22 @@
+Music — include the credits for each track used in your video or description.
+
+playful.mp3: “Fluffing a Duck” by Kevin MacLeod (incompetech.com), ISRC USUAN1100768
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3
+
+tense.mp3: “Sneaky Snitch” by Kevin MacLeod (incompetech.com), ISRC USUAN1100772
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3
+
+Both tracks licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Source and license: https://incompetech.com/music/royalty-free/licenses/
+Edits: first 32 seconds, normalized, faded and re-encoded as stereo MP3.
+
+Sound effects — Kenney (Kenney Vleugels), CC0 1.0 Universal; credit optional.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Interface Sounds 1.0: https://kenney.nl/assets/interface-sounds
+  pop.wav: Audio/drop_004.ogg, high-pass filtered, faded and trimmed.
+  chime.wav: Audio/glass_001.ogg, layered at two pitches with a delay.
+RPG Audio: https://kenney.nl/assets/rpg-audio
+  whoosh.wav: Audio/cloth1.ogg, pitched down, filtered, compressed and faded.
+All effects converted to mono 48 kHz PCM WAV.

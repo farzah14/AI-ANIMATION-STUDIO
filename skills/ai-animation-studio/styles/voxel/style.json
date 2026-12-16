@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "voxel",
+  "name": "Voxelverse",
+  "command": "/animation-voxel",
+  "version": "1.1.0",
+  "compatibleEngine": {
+    "min": "1.7.2",
+    "max": "1.x"
+  },
+  "description": "Block-built modular cubic world with crisp beveled voxels, isometric framing, and stepped stop-motion movement.",
+  "notes": "Modul kubus, jarak seragam dan tepi tipis.",
+  "evidence": "pilot",
+  "defaults": {
+    "material": "matte",
+    "lighting": "day",
+    "camera": "isometric",
+    "motion": "stepped"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "voxel",
+      "depthScale": 1,
+      "bevelRatio": 0.075,
+      "bevelSteps": 1,
+      "rodSides": 4,
+      "faceForwardOffset": 0.016,
+      "detailAccents": [],
+      "terrainStyle": "voxel-terraced",
+      "terrainGrid": {
+        "cellSize": 0.35,
+        "stepHeight": 0.075
+      }
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Crisp modular voxel world where every character, prop, and landmark reads as intentional stacked blocks with tight uniform edges.",
+    "characterDesign": "Blocky modular heads, torsos, and limbs aligned to consistent grid ratios; keep eyes and face accents flush on the front face.",
+    "geometryRules": "Engine converts balls and stones into crisp single-bevel cubes and rods into 4-sided square prisms. Stage shapes on clean grid increments.",
+    "materialPreferences": "Crisp matte finish (roughness ~0.90, metalness 0) so flat cubic faces show distinct directional shading planes.",
+    "textureDirection": "Flat solid color blocks per voxel cluster; create surface detail via stepped color blocks rather than organic curves.",
+    "colorPalette": ["#78CCFC", "#FF8520", "#1667C1", "#E7ECF2", "#182940"],
+    "lightingPreferences": "Bright crisp daylight directional key light to emphasize 90-degree face value separation.",
+    "environmentGuidance": "Arrange terrain accents, craters, rocks, and buildings in terraced grid clusters with clear orthogonal pathways.",
+    "cameraPreferences": "Elevated isometric-style perspective (long focal ratio) that highlights three visible faces of every block.",
+    "animationBehavior": "Discrete stop-motion beats, crisp 90-degree turns, and punchy hops that feel crafted frame-by-frame.",
+    "motionCharacteristics": "Quantized 12-step stop-motion curve (engine motion: stepped).",
+    "performanceConsiderations": "Cubic effects share one instanced box geometry. Cost varies with framing, actors, shadows, effects and hardware. Preview and measure representative frames of each story.",
+    "visualQaGuidance": "Check isometric framing margins (wider diagonal footprint), block silhouette clarity, and crisp foot placement on the visible terrain surface.",
+    "examples": [
+      "/animation-voxel Buat animasi kehidupan di planet Mars selama 30 detik.",
+      "/animation-voxel Create a 10-second voxel astronaut landing on the moon."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Voxel geometry conversion in build_glb.py (balls/stones -> beveled cubes, rods -> 4-sided prisms, flat shading, tight 0.075 bevel ratio)",
+      "Matte PBR material preset (roughness 0.90, metalness 0.0)",
+      "Bright daylight palette and elevated isometric camera projection in world.tsx",
+      "12-step quantized stop-motion animation curve in world.tsx",
+      "Terraced heightfield for custom terrain recipes, with shared ground heights for actor placement and height-snapped props",
+      "Independent terrace contact for separate root foot meshes authored with groundFoot",
+      "Seeded grid placement and footprint overlap prevention for custom scatter groups that opt in with alignToGrid",
+      "Instanced cubic dust, elongated rain blocks, and cubic sparks on voxel-terraced geometry, with terrain-aware particle footprints",
+      "Local vertex occlusion on terraced risers and lower treads",
+      "Optional recipe controls for seeded square stars, distance haze, and isometric elevation on terraced Voxelverse"
+    ],
+    "agentGuided": [
+      "Grid-aligned block composition for custom models and environment props",
+      "Terraced color-block detailing and orthogonal staging",
+      "Crisp stepped choreography and snappy pose transitions",
+      "Stage wide props on a flat apron and check the planet against frame edges and terrain",
+      "Stage exchanges through poses and prop cues. Rain follows the terrain surface",
+      "Keep captions to one line and preview overlaps with faces, bodies and props"
+    ],
+    "plannedForV172": []
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

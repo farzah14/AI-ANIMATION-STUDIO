@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "request": {
+    "idea": "Orbi mencari benih bintang di bulan, membangunkannya di kebun, lalu membawa cahayanya pulang.",
+    "mode": "advanced",
+    "style": "miniature",
+    "cast": "mascot",
+    "quality": "full",
+    "seconds": 13,
+    "voice": "silent",
+    "ratio": "9:16",
+    "fps": 30,
+    "camera": "push",
+    "lighting": "warm"
+  },
+  "direction": {
+    "style": "miniature",
+    "name": "Premium Miniature",
+    "cast": "mascot",
+    "material": "satin",
+    "lighting": "warm",
+    "camera": "push",
+    "motion": "natural",
+    "notes": "Tekstur maket, sambungan kecil, jalur gerak bersih.",
+    "evidence": "demo"
+  },
+  "video": {
+    "seconds": 13,
+    "quality": "full",
+    "ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 390
+  },
+  "audio": {
+    "voice": "silent",
+    "captions": "none"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "role": "hook",
+      "startFrame": 0,
+      "endFrame": 59,
+      "maxWords": 0
+    },
+    {
+      "id": 2,
+      "role": "action",
+      "startFrame": 60,
+      "endFrame": 169,
+      "maxWords": 0
+    },
+    {
+      "id": 3,
+      "role": "action",
+      "startFrame": 170,
+      "endFrame": 279,
+      "maxWords": 0
+    },
+    {
+      "id": 4,
+      "role": "payoff",
+      "startFrame": 280,
+      "endFrame": 389,
+      "maxWords": 0
+    }
+  ]
+}

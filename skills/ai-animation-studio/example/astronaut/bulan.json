@@ -1,0 +1,13 @@
+{
+  "idea": "Orbi mendarat di bulan dengan kapsul Luna dan mencoba gravitasi rendah.",
+  "mode": "advanced",
+  "style": "miniature",
+  "cast": "mascot",
+  "quality": "full",
+  "seconds": 10,
+  "voice": "silent",
+  "ratio": "9:16",
+  "fps": 30,
+  "camera": "push",
+  "lighting": "cool"
+}

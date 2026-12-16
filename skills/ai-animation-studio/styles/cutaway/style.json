@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "cutaway",
+  "name": "Scientific Cutaway",
+  "command": "/animation-cutaway",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Educational cross-section visualization with metallic clarity, cool laboratory lighting, radial stage accents, and precise linear motion.",
+  "notes": "Buka penampang bertahap. Bedakan ilustrasi dari fakta terukur.",
+  "evidence": "static",
+  "defaults": {
+    "material": "metal",
+    "lighting": "cool",
+    "camera": "push",
+    "motion": "precise"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "smooth",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 0,
+      "rodSides": 0,
+      "faceForwardOffset": 0,
+      "detailAccents": ["robot-cutaway", "stage-cutaway-ring"]
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Clean technical cross-section explainer clearly separating outer casings from color-coded internal mechanisms. Always distinguish conceptual illustration from measured scientific fact.",
+    "characterDesign": "Build layered assemblies with separate outer shell and inner mechanism pivots so parts can slide or open cleanly.",
+    "geometryRules": "Use distinct color coding per internal subsystem, clean cylindrical conduits, and clear exploded-view spacing between components.",
+    "materialPreferences": "Brushed metallic finish (roughness ~0.29, metalness ~0.56) on foreground mechanisms with matte backdrop separation.",
+    "textureDirection": "Clean technical solid colors with high legibility; never clutter internal parts with decorative noise.",
+    "colorPalette": ["#24DCEA", "#FFAC32", "#374F64", "#FFF4D9", "#E05C4F"],
+    "lightingPreferences": "Cool balanced laboratory lighting with strong directional edge definition.",
+    "environmentGuidance": "Clean uncluttered studio or measurement-ring stage so internal mechanisms stay the unmistakable focal point.",
+    "cameraPreferences": "Steady controlled push-in toward the exposed section or mechanism.",
+    "animationBehavior": "Sequential mechanical reveals: open casing, isolate internal motion, show cause-and-effect clearly.",
+    "motionCharacteristics": "Linear precision interpolation without elastic overshoot (engine motion: precise).",
+    "performanceConsiderations": "Use modular pivots for animated cutaway covers instead of duplicating entire assemblies.",
+    "visualQaGuidance": "Verify internal subparts remain unobstructed, color-coded layers have high contrast, and narration avoids invented scientific claims.",
+    "examples": [
+      "/animation-cutaway Jelaskan bagaimana jantung manusia memompa darah selama 30 detik.",
+      "/animation-cutaway Explain how a four-stroke engine piston moves in 20 seconds."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Built-in robot cutaway panel and radial technical stage ring accents in build_glb.py",
+      "Metallic PBR material preset (roughness 0.29, metalness 0.56) with automatic matte backdrop contrast",
+      "Cool studio lighting palette and push-in camera in world.tsx",
+      "Linear precision motion curve (no overshoot) in world.tsx"
+    ],
+    "agentGuided": [
+      "Multi-part layered custom model recipes with movable cutaway shells via pose pivots",
+      "Color-coded subsystem separation and exploded-view choreography",
+      "Factual accuracy discipline separating illustration from measured facts"
+    ],
+    "plannedForV172": [
+      "Dynamic 3D clipping plane shader for real-time animated cross-section slicing",
+      "3D callout pointer lines and technical annotation overlays",
+      "Semi-transparent glass outer shell material option in custom recipes"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

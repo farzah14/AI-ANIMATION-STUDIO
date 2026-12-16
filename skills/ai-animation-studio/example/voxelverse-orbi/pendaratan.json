@@ -1,0 +1,146 @@
+{
+  "title": "Orbi Mendarat di Bulan",
+  "scene": {
+    "environment": {
+      "recipe": "regolit"
+    },
+    "actors": [
+      {
+        "id": "Orbi",
+        "kind": "custom",
+        "model": "kucing-orbit",
+        "position": [
+          -1.63,
+          0.385,
+          -2.7
+        ],
+        "scale": 0.95,
+        "color": "#FF8520",
+        "enter": 2
+      },
+      {
+        "id": "Luna",
+        "kind": "custom",
+        "model": "kapsul-biru",
+        "position": [
+          -0.68,
+          2.35,
+          -0.38
+        ],
+        "scale": 1.09,
+        "color": "#1667C1"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "action": "Luna turun dan menapak di antara kawah.",
+      "camera": "Isometrik rendah dengan Bumi di atas apron regolit.",
+      "narration": "",
+      "cue": {
+        "target": [
+          0,
+          2.16,
+          0
+        ],
+        "width": 4.95,
+        "moves": {
+          "Luna": {
+            "to": [
+              -1.16,
+              0,
+              0.34
+            ],
+            "yaw": 12
+          }
+        },
+        "effect": "none",
+        "mood": "playful",
+        "sound": "whoosh"
+      }
+    },
+    {
+      "id": 2,
+      "action": "Debu mengembang. Orbi berlari keluar dari balik kapsul dan menatap Bumi.",
+      "camera": "Isometrik rendah dengan Bumi di atas apron regolit.",
+      "narration": "",
+      "cue": {
+        "target": [
+          0,
+          2.19,
+          0
+        ],
+        "width": 4.36,
+        "moves": {
+          "Orbi": {
+            "to": [
+              0.86,
+              0,
+              -0.64
+            ],
+            "yaw": 9,
+            "jump": 0.18,
+            "pose": {
+              "Head": [
+                -14,
+                -12,
+                4
+              ],
+              "Tail": [
+                0,
+                15,
+                -22
+              ]
+            }
+          }
+        },
+        "effect": "dust",
+        "mood": "playful",
+        "sound": "pop",
+        "source": "Luna"
+      }
+    },
+    {
+      "id": 3,
+      "action": "Orbi melompat perlahan, merentangkan tangan dan kembali menapak.",
+      "camera": "Isometrik rendah dengan Bumi di atas apron regolit.",
+      "narration": "",
+      "cue": {
+        "target": [
+          0,
+          2.13,
+          0
+        ],
+        "width": 4.38,
+        "moves": {
+          "Orbi": {
+            "to": [
+              0.98,
+              0,
+              0.45
+            ],
+            "jump": 1.43,
+            "yaw": -21,
+            "gesture": "wave",
+            "pose": {
+              "Head": [
+                0,
+                9,
+                0
+              ],
+              "Tail": [
+                0,
+                -15,
+                10
+              ]
+            }
+          }
+        },
+        "effect": "none",
+        "mood": "playful",
+        "sound": "chime"
+      }
+    }
+  ]
+}

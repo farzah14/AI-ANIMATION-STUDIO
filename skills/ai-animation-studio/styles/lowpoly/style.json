@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "lowpoly",
+  "name": "Cinematic Low-Poly",
+  "command": "/animation-lowpoly",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Faceted geometric low-polygon style with crisp flat-shaded triangles, dramatic sunset contrast, and efficient polygon budgets.",
+  "notes": "Bidang bersegi, tepi berkontras, siluet jelas.",
+  "evidence": "static",
+  "defaults": {
+    "material": "matte",
+    "lighting": "sunset",
+    "camera": "orbit",
+    "motion": "natural"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "faceted",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 1,
+      "rodSides": 8,
+      "faceForwardOffset": 0,
+      "detailAccents": []
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Sculptural low-polygon art direction built from bold angular planes, strong silhouettes, and dramatic warm-vs-cool sunset shading.",
+    "characterDesign": "Stylized angular silhouettes where fewer larger forms communicate personality clearly without tiny fiddly spheres.",
+    "geometryRules": "Engine forces flat-shaded icospheres, 8-sided rods, and 1-step chamfered boxes so every planar facet catches directional light.",
+    "materialPreferences": "Matte finish (roughness ~0.90) emphasizing clean flat facet value steps without glossy hotspots.",
+    "textureDirection": "Zero noisy textures; let pure facet color shifts and directional shadows define form.",
+    "colorPalette": ["#FFB795", "#FF635E", "#C786B4", "#24735F", "#182940"],
+    "lightingPreferences": "Dramatic low-angle sunset key light with cool twilight fill to maximize plane contrast.",
+    "environmentGuidance": "Planar ridges, angular rock slabs, geometric pine silhouettes, and bold negative space.",
+    "cameraPreferences": "Sweeping orbital framing that catches shifting specular/diffuse contrast across angular planes.",
+    "animationBehavior": "Clean deliberate movement that preserves strong iconic poses at each beat.",
+    "motionCharacteristics": "Natural smooth interpolation (engine motion: natural).",
+    "performanceConsiderations": "Very lightweight triangle count (icospheres & 8-sided prisms) renders smoothly on low-spec hardware.",
+    "visualQaGuidance": "Inspect faceted silhouette readability against sunset skies and avoid cluttered overlapping small props.",
+    "examples": [
+      "/animation-lowpoly Create a 20-second sunset journey of a fox crossing angular mountain ridges.",
+      "/animation-lowpoly Buatkan animasi perahu layar melintasi pulau karang saat senja selama 15 detik."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Faceted icosphere, 1-step beveled box, 8-sided rod, and flat-shaded terrain in build_glb.py",
+      "Matte PBR material preset (roughness 0.90)",
+      "Sunset lighting palette and orbital camera in world.tsx",
+      "Natural motion curve in world.tsx"
+    ],
+    "agentGuided": [
+      "Bold angular custom model silhouettes and geometric landscape forms",
+      "High-contrast warm sunset vs deep shadow palette design",
+      "Clean dramatic staging with uncluttered horizon lines"
+    ],
+    "plannedForV172": [
+      "Per-face vertex color variation across terrain facets",
+      "Sharp planar water reflection plane",
+      "Triangulated low-poly terrain decimation pass"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

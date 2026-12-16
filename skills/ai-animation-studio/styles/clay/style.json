@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "clay",
+  "name": "Clay / Toy Diorama",
+  "command": "/animation-clay",
+  "version": "1.1.1",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Hand-sculpted toy-diorama plasticine aesthetic with object-locked thumbprint relief, warm tabletop bounce, soft edge scatter, and volume-preserving landing squash-and-stretch.",
+  "notes": "Siluet bulat, mata mengilap, aksen madu.",
+  "evidence": "demo",
+  "defaults": {
+    "material": "clay",
+    "lighting": "soft",
+    "camera": "push",
+    "motion": "spring"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "smooth",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 0,
+      "rodSides": 0,
+      "faceForwardOffset": 0,
+      "detailAccents": [],
+      "organicSculpt": 0.016,
+      "roundTips": true,
+      "terrainStyle": "clay-diorama"
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": 0.64,
+      "materialMetalness": 0.0,
+      "clayMicroSurface": {
+        "enabled": true,
+        "bumpScale": 0.27,
+        "roughnessVariation": 0.18,
+        "fingerprintScale": 0.92,
+        "subsurface": 0.28,
+        "seed": 172
+      },
+      "lightingProfile": "clay-diorama"
+    },
+    "motion": {
+      "squashStretch": {
+        "enabled": true,
+        "intensity": 0.22,
+        "anticipation": 0.09,
+        "stretch": 0.12,
+        "rebound": 0.065,
+        "settleFraction": 0.24,
+        "preserveVolume": true
+      }
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Warm, approachable stop-motion toy diorama with plump silhouettes, glossy eyes, and honey-gold highlights.",
+    "characterDesign": "Cute chibi/mascot proportions (1-1.6 units tall), rounded heads, generous bevels, clear facial landmarks, and expressive limbs.",
+    "geometryRules": "Prefer smooth UV spheres, softly beveled boxes (edge 0.06-0.18), and tapered rounded rods. Avoid sharp needle-thin silhouettes.",
+    "materialPreferences": "Semi-matte plasticine (roughness ~0.64 with pressed-spot variation) paired with glossy glass eyes, windows, and explicit metal/satin accents kept free of clay bump.",
+    "textureDirection": "Procedural object-locked thumbpress undulations and shallow localized directional fingerprint ridges on clay surfaces; smooth mottled clay terrain without gritty pixel noise.",
+    "colorPalette": ["#FFF4D9", "#FFAC32", "#FF8179", "#82C846", "#182940"],
+    "lightingPreferences": "Soft studio key light with context-aware diorama bounce light, lightweight plasticine edge-wrap softness, and grounded contact shadows.",
+    "environmentGuidance": "Cohesive clay-diorama staging with rounded pebbles, soft crater/hill rims, uneven terrain contact support, and clear breathing room around the hero path.",
+    "cameraPreferences": "Gentle push-in framing keeping full character silhouette centered above the 17% lower caption zone.",
+    "animationBehavior": "Weighty jumps with anticipation, light stretch, volume-preserving landing compression anchored at the soles, small elastic rebound, and clean settle; rigid props stay undeformed.",
+    "motionCharacteristics": "Spring motion with deterministic squash-and-stretch landing physics (stateless, FPS-independent) for deformable characters.",
+    "performanceConsiderations": "Shared 256x256 procedural micro-surface texture and single cached triplanar shader keep per-frame overhead near zero on Intel HD 620 across Low and Balanced profiles.",
+    "visualQaGuidance": "Inspect rounded silhouette separation, foot contact on actual ground height, glossy eye/window separation, squash-and-stretch volume/contact, and caption clearance.",
+    "examples": [
+      "/animation-clay Buatkan animasi kucing menjadi astronaut selama 30 detik.",
+      "/animation-clay Create a 12-second playful story about a tiny clay rabbit jumping a garden puddle."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Procedural object-locked plasticine micro-surface (broad thumbpress dimples, shallow localized directional fingerprint ridges, roughness modulation) in clay.ts, selectively skipping glass eyes, windows, and metal",
+      "Lightweight plasticine edge-wrap subsurface approximation, context-aware tabletop bounce light, and soft contact shadows in world.tsx",
+      "Deterministic volume-preserving landing squash-and-stretch (anticipation, takeoff stretch, apex, contact compression anchored at soles, rebound, settle) with automatic rigid-prop protection in motion.ts",
+      "Hand-sculpted clay geometry in build_glb.py: rounded rod cap bevels, subtle sole-guarded organic contour warmth, smooth clay pebbles, soft crater/hill rims, and seamless periodic clay terrain",
+      "Uneven terrain-following foot and prop contact via shared terrainHeight() in environment.ts and world.tsx",
+      "Smooth push-in camera curve and explicit user override preservation for material, lighting, camera, and motion"
+    ],
+    "agentGuided": [
+      "Warm pastel/honey or story-matched color palette selection in character and environment recipes",
+      "Plump toy proportions, explicit surface roles (glass/metal/satin) on custom props, and compact diorama staging",
+      "Expressive gesture choreography, story pacing, and comedic payoff timing"
+    ],
+    "plannedForV172": []
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

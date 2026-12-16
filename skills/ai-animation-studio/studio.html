@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief produksi · AI Animation Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#22261f;font:16px/1.5 system-ui,sans-serif}main{width:min(1160px,92%);margin:auto;padding-bottom:48px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0;border-bottom:1px solid #cecec3}header strong{letter-spacing:-.04em;font-size:19px}header strong:before{content:'◢';padding:3px 8px;margin-right:10px;border-radius:10px;background:#faaf32}small,th,summary{font:700 12px/1.4 monospace;text-transform:uppercase;letter-spacing:.06em}h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.06em;line-height:1.15;margin:30px 0 22px}em{font:italic 1.06em Georgia,serif;color:#aa3e20}h2{font-size:22px;line-height:1.2;letter-spacing:-.035em;margin:12px 0}article{display:grid;grid-template-columns:1.18fr 1fr;gap:4vw}aside{padding:23px;border:1px solid #d6d6ca;background:#fffcf6;border-radius:18px;align-self:start}p{font-size:14px;color:#545a50;margin:12px 0 18px}nav{background:#e7e6dc;border-radius:13px;padding:5px;gap:3px}nav label{flex:1;position:relative}nav input{opacity:0;position:absolute;width:1px}nav span{display:block;text-align:center;border-radius:9px;padding:11px 0;font-size:15px;cursor:pointer}nav input:checked+span{background:#22261f;color:white}input:focus-visible+span,:focus-visible{outline:3px solid #c6542e;outline-offset:2px}label{display:block;font-weight:650;font-size:14px}textarea,select,input[type=number],button{display:block;background:#fffcf6;color:inherit;font:inherit;font-weight:450;border:1px solid #bebfb5;border-radius:9px;padding:11px;width:100%;min-width:0;margin-top:5px}textarea{resize:vertical;font-size:16px}fieldset{border:none;padding:0;margin:0;min-width:0}fieldset:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}#guided label:first-child{grid-column:1/-1}button{background:#ffc050;font-weight:750;cursor:pointer;border-color:#e9ac42;padding:14px}button:hover{background:#ffb32c}button:disabled{cursor:default;opacity:.5}button+button{background:none;border-color:#cbccbf}#error{color:#9f3017;font-weight:600}#error:empty{display:none}#stats,aside small{color:#983518}table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #e5e2d8;padding:8px 0}td:last-child,th:last-child{text-align:right}summary{cursor:pointer}details{margin-top:22px}pre{max-height:250px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}form,aside{min-width:0}#idea{overflow-wrap:anywhere}#guide{min-height:42px}#notice{border-left:3px solid #e9a532;padding-left:12px} @media(max-width:780px){article{grid-template-columns:1fr;gap:14px}header{flex-wrap:wrap}aside{padding:16px}nav span{font-size:13px}.row{flex-wrap:wrap}h1{margin:22px 0}#guide{min-height:0}}
+#auto-style[hidden]{display:none}h1 em{margin-left:.07em}#download{margin-top:18px}
+</style>
+<main>
+<header><strong>AI Animation Studio</strong><small>Brief produksi / offline</small></header>
+<h1>Mulai dari <em>satu ide.</em></h1>
+<article>
+<form id="entry">
+<nav aria-label="Mode produksi">
+<label><input type="radio" name="mode" value="automatic" checked><span>Automatic</span></label>
+<label><input type="radio" name="mode" value="guided"><span>Guided</span></label>
+<label><input type="radio" name="mode" value="advanced"><span>Advanced</span></label>
+</nav>
+<p id="guide"></p>
+<label>Ide cerita<textarea name="idea" maxlength="1000" rows="4" required placeholder="Contoh: penjual roti mengejar aroma roti yang kabur dari etalase."></textarea></label>
+<label id="auto-style">Gaya visual (opsional)<select name="style"></select></label>
+<fieldset id="guided" aria-label="Pilihan dasar" hidden disabled></fieldset>
+<fieldset id="advanced" aria-label="Arahan teknis" hidden disabled></fieldset>
+<p id="error" role="alert"></p>
+<button id="download" disabled>Unduh brief.json</button>
+<p>Katalog offline menampilkan semua gaya bawaan. Periksa pack aktif melalui styles list di instalasi tujuan. Formulir tidak membaca preferensi komputer. Edge mengirim narasi ke Microsoft hanya dengan izin terpisah (--allow-edge). Buka agen AI yang memakai skill <strong>ai-animation-studio</strong>, lampirkan brief.json dan minta: “Buat storyboard dari brief ini.”</p>
+<p>Brief berisi arahan dan pembagian waktu, bukan video. Simpan unduhan sebelum menutup halaman.</p>
+</form>
+<aside>
+<small>Rencana produksi</small>
+<p id="empty">Tulis ide untuk melihat gaya, ukuran video dan pembagian waktu tiap adegan.</p>
+<div id="result" hidden>
+<h2 id="idea"></h2><strong id="stats"></strong>
+<p id="look"></p><p id="notice"></p>
+<div class="row"><strong>Urutan adegan</strong><small id="budget"></small></div>
+<table><thead><tr><th>Fungsi</th><th>Detik</th><th>Maks. kata</th></tr></thead><tbody></tbody></table>
+<p id="voice"></p>
+<details><summary>Lihat JSON</summary><pre></pre></details>
+</div>
+</aside>
+</article></main>
+<script src="scripts/studio.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), form=el('entry');
+const titles={style:'Gaya visual',cast:'Karakter',seconds:'Durasi (5–60 detik)',voice:'Suara',provider:'Sumber narasi',profile:'Profil suara',quality:'Kualitas target',camera:'Kamera',material:'Material',lighting:'Pencahayaan',motion:'Gerak',ratio:'Rasio gambar',fps:'Frame per detik'};
+const descriptions={automatic:'Cukup tulis idemu dan opsional pilih gaya. Tanpa narasi, 30 detik dan Full HD vertikal. Agen menyesuaikan tokoh dengan ide.',guided:'Pilih gaya, karakter, durasi, bahasa, sumber narasi dan kualitas. Arah visual mengikuti gaya pilihanmu.',advanced:'Sesuaikan arahan visual dan target render. Pilihan “Ikuti gaya” menyesuaikan diri saat gaya berubah.'};
+const autoStyleSel=el('auto-style').querySelector('select');
+for(const [v,name] of Object.entries(studio.choices.style)) autoStyleSel.add(new Option(name,v));
+for(const section of ['guided','advanced']){
+  for(const key of studio[section]){
+    const label=document.createElement('label');label.textContent=titles[key];
+    const input=document.createElement(key==='seconds'?'input':'select');input.name=key;
+    if(key==='seconds') Object.assign(input,{type:'number',min:5,max:60,value:'30',required:true});
+    else {
+      if(['camera','material','lighting','motion'].includes(key)) input.add(new Option('Ikuti gaya',''));
+      for(const [v,name] of Object.entries(studio.choices[key])) input.add(new Option(name,v));
+      if(key==='voice')input.value='silent';
+      if(key==='provider')input.value='local';
+      if(key==='quality')input.value='full';
+      if(key==='fps')input.value='30';
+    }
+    label.append(input); el(section).append(label);
+  }
+}
+function update(){
+  const mode=form.elements.mode.value;
+  el('guide').textContent=descriptions[mode];
+  const isAuto=mode==='automatic';
+  el('auto-style').hidden=!isAuto;
+  autoStyleSel.disabled=!isAuto;
+  for(const id of ['guided','advanced']) el(id).disabled=el(id).hidden=(isAuto||(id==='advanced'&&mode!=='advanced'));
+  const fields=form.elements;
+  fields.provider.disabled=fields.voice.value==='silent';
+  fields.profile.disabled=fields.provider.disabled||fields.provider.value==='recorded';
+  const input=Object.fromEntries(new FormData(form));
+  if(isAuto&&input.style==='clay')delete input.style;
+  for(const key of studio.advanced) if(input[key]==='')delete input[key];
+  for(const k of ['seconds','fps']) if(k in input)input[k]=Number(input[k]);
+  el('result').hidden=true; el('empty').hidden=false; el('download').disabled=true; el('error').textContent='';
+  if(input.idea==='') return;
+  let plan;
+  try{plan=studio.newBrief(input)}catch(error){el('error').textContent=error.message;return}
+  const {video:v,direction:d,shots,audio:a}=plan;
+  el('idea').textContent=plan.request.idea;
+  el('stats').textContent=`${v.width} × ${v.height} · ${v.fps} fps · ${v.seconds} dtk · ${v.frames} frame`;
+  el('look').textContent=[d.name,...['cast','camera','material','lighting','motion'].map(k=>studio.choices[k][d[k]])].join(' · ')+'. '+d.notes;
+  el('notice').textContent=(d.evidence==='demo'?'Gaya ini punya contoh gerak 10 detik.':d.evidence==='pilot'?'Gaya ini teruji pilot render 6 detik.':'Gaya ini baru punya referensi gambar statis.')+' Kombinasi pilihan ini belum diuji render.';
+  el('budget').textContent=`${shots.reduce((n,s)=>n+s.maxWords,0)} kata maksimal`;
+  const body=document.querySelector('tbody');body.replaceChildren();
+  for(const s of shots){
+    const row=body.insertRow();
+    const role={hook:'Pembuka',action:'Aksi',payoff:'Penutup'}[s.role];
+    for(const str of [`${s.id}. ${role}`,`${+(s.startFrame/v.fps).toFixed(2)}–${+((s.endFrame+1)/v.fps).toFixed(2)}`,s.maxWords])row.insertCell().textContent=str;
+  }
+  el('voice').textContent=a.voice==='silent'?'Tanpa narasi atau subtitle. Cerita harus terbaca dari aksi.':`${studio.choices.voice[a.voice]} · ${studio.choices.provider[a.provider||'edge']}. ${a.provider==='local'?'Sintesis suara berlangsung di perangkat.':a.provider==='recorded'?'Siapkan WAV dan penanda kata untuk setiap adegan.':'Perlu izin sebelum teks dikirim ke Microsoft.'}`;
+  document.querySelector('pre').textContent=JSON.stringify(plan,null,2);
+  el('empty').hidden=true;el('result').hidden=false;el('download').disabled=false;
+  return plan;
+}
+form.addEventListener('input',update);
+form.addEventListener('submit',e=>{
+  e.preventDefault();const plan=update();if(!plan)return;
+  const a=document.createElement('a');a.download='brief.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)+'\n'],{type:'application/json'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+update();
+</script>
+</html>

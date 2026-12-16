@@ -1,0 +1,289 @@
+{
+  "title": "Orbi dan Benih Bintang",
+  "scene": {
+    "actors": [
+      {
+        "id": "Orbi",
+        "kind": "custom",
+        "model": "kucing-orbit",
+        "position": [
+          -0.88,
+          0,
+          0.24
+        ],
+        "scale": 0.95,
+        "color": "#FF8520"
+      },
+      {
+        "id": "Luna",
+        "kind": "custom",
+        "model": "kapsul-biru",
+        "position": [
+          0.95,
+          0,
+          -0.26
+        ],
+        "scale": 0.91,
+        "color": "#1667C1"
+      },
+      {
+        "id": "Benih",
+        "model": "benih",
+        "kind": "custom",
+        "position": [
+          0.25,
+          0.73,
+          0.45
+        ],
+        "color": "#FFA41D",
+        "scale": 0.69
+      }
+    ],
+    "locations": {
+      "Rumah": {
+        "recipe": "beranda"
+      },
+      "Bulan": {
+        "recipe": "regolit"
+      },
+      "Kebun": "garden"
+    }
+  },
+  "shots": [
+    {
+      "id": 1,
+      "action": "Orbi melambaikan tangan dari serambi saat kapsul Luna terangkat.",
+      "camera": "Dorong masuk ke arah kapsul yang mulai melayang.",
+      "cue": {
+        "location": "Rumah",
+        "cast": [
+          "Orbi",
+          "Luna"
+        ],
+        "moves": {
+          "Orbi": {
+            "to": [
+              -0.88,
+              0,
+              0.24
+            ],
+            "yaw": 26,
+            "gesture": "wave",
+            "pose": {
+              "Head": [
+                -11,
+                6,
+                0
+              ],
+              "Tail": [
+                0,
+                0,
+                18
+              ]
+            }
+          },
+          "Luna": {
+            "to": [
+              0.95,
+              1.22,
+              -0.26
+            ],
+            "yaw": -13
+          }
+        },
+        "target": [
+          0,
+          1.65,
+          0
+        ],
+        "width": 4.3,
+        "mood": "playful",
+        "sound": "whoosh",
+        "effect": "none"
+      },
+      "narration": ""
+    },
+    {
+      "id": 2,
+      "action": "Luna turun. Orbi menghampiri benih emas yang muncul dari permukaan bulan.",
+      "camera": "Bingkai Bumi dan ketiganya lalu dekati benih.",
+      "cue": {
+        "location": "Bulan",
+        "cast": [
+          "Orbi",
+          "Luna",
+          "Benih"
+        ],
+        "moves": {
+          "Orbi": {
+            "to": [
+              -0.88,
+              0,
+              0.24
+            ],
+            "yaw": 21,
+            "jump": 0.53,
+            "pose": {
+              "Head": [
+                8,
+                4,
+                0
+              ]
+            }
+          },
+          "Luna": {
+            "to": [
+              1.19,
+              0,
+              -0.56
+            ],
+            "yaw": -18
+          },
+          "Benih": {
+            "to": [
+              0.3,
+              0.91,
+              0.69
+            ],
+            "yaw": 0,
+            "jump": 0.16
+          }
+        },
+        "target": [
+          0,
+          1.84,
+          0
+        ],
+        "width": 4.75,
+        "mood": "playful",
+        "sound": "pop",
+        "effect": "none"
+      },
+      "narration": ""
+    },
+    {
+      "id": 3,
+      "action": "Benih membubung di antara pepohonan. Orbi melompat untuk mengikutinya.",
+      "camera": "Dorong masuk ke arah benih bersama Orbi.",
+      "cue": {
+        "location": "Kebun",
+        "cast": [
+          "Orbi",
+          "Benih"
+        ],
+        "moves": {
+          "Orbi": {
+            "to": [
+              -0.59,
+              0,
+              0.11
+            ],
+            "yaw": 19,
+            "jump": 0.68,
+            "gesture": "wave",
+            "pose": {
+              "Head": [
+                -14,
+                7,
+                0
+              ]
+            }
+          },
+          "Benih": {
+            "to": [
+              0.63,
+              1.72,
+              0.41
+            ],
+            "yaw": -22,
+            "jump": 0.25
+          }
+        },
+        "target": [
+          0,
+          1.53,
+          0
+        ],
+        "width": 3.86,
+        "mood": "playful",
+        "sound": "chime",
+        "effect": "none"
+      },
+      "narration": ""
+    },
+    {
+      "id": 4,
+      "action": "Orbi pulang dan mengangguk ketika benih berkilau turun di antara dirinya dan Luna.",
+      "camera": "Kembali ke sudut serambi pembuka dan dekati ketiganya.",
+      "cue": {
+        "location": "Rumah",
+        "cast": [
+          "Orbi",
+          "Luna",
+          "Benih"
+        ],
+        "moves": {
+          "Orbi": {
+            "to": [
+              -1,
+              0,
+              0.17
+            ],
+            "yaw": 18,
+            "gesture": "nod",
+            "pose": {
+              "Head": [
+                4,
+                4,
+                0
+              ],
+              "Tail": [
+                0,
+                0,
+                -15
+              ]
+            }
+          },
+          "Luna": {
+            "to": [
+              1.16,
+              0,
+              -0.33
+            ],
+            "yaw": -6,
+            "from": [
+              1.16,
+              0,
+              -0.33
+            ]
+          },
+          "Benih": {
+            "to": [
+              0.12,
+              0.62,
+              0.58
+            ],
+            "yaw": 0,
+            "gesture": "spin",
+            "from": [
+              0.12,
+              1.94,
+              0.58
+            ]
+          }
+        },
+        "target": [
+          0,
+          1.51,
+          0
+        ],
+        "width": 4.48,
+        "mood": "playful",
+        "sound": "chime",
+        "effect": "spark",
+        "source": "Benih"
+      },
+      "narration": ""
+    }
+  ]
+}

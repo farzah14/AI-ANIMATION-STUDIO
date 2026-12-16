@@ -1,0 +1,26 @@
+{
+  "title":"Piko dan Awan Bocor",
+  "scene":{"environment":"garden","actors":[
+    {"id":"Piko","kind":"robot","position":[-0.84,0,0.12],"scale":1.15,"color":"#10ABA3"},
+    {"id":"Embun","kind":"cloud","position":[0.80,2.92,-0.18],"scale":1.03,"color":"#D2ECFF"},
+    {"id":"Dahlia","kind":"flower","position":[1.1,0,-0.16],"scale":0.85,"color":"#FF5864"}
+  ]},
+  "shots":[
+    {"id":1,"action":"Air menetes dari awan ke bunga merah di kanan. Piko melonjak, menoleh ke kanan dan mengangkat corongnya.","camera":"Orbit rendah ke arah corong dan awan.","narration":"Lho, awannya bocor!",
+    "cue":{"target":[0,1.47,0],"width":4.45,"moves":{"Piko":{"to":[-0.68,0,0.12],"jump":0.27,"gesture":"wave","yaw":20},"Embun":{"to":[1.05,2.62,-0.15],"tilt":-8}},"effect":"rain","source":"Embun","sound":"pop","mood":"playful"}},
+    {"id":2,"action":"Piko mendekat untuk menyiram bunga. Awan melayang persis di atas kelopaknya.","camera":"Orbit dari sisi kiri, mendekati kelopak.","narration":"Tiap pagi, Piko menyiram satu bunga kesayangannya.",
+    "cue":{"target":[0.23,1.28,0],"width":4.08,"moves":{"Piko":{"to":[-0.30,0,0.20],"yaw":22,"gesture":"pour","tilt":-6},"Embun":{"to":[1.06,2.30,-0.16]},"Dahlia":{"to":[1.1,0,-0.16],"scale":1.04,"gesture":"nod"}},"effect":"rain","source":"Embun","sound":"chime","mood":"playful"}},
+    {"id":3,"action":"Bunga merekah di tengah kilau air. Piko mundur dan menggeleng. Awan menyelinap ke kiri di atasnya.","camera":"Buka bingkai mengikuti awan yang menyelinap.","narration":"Tapi hari ini, ada yang mencuri pekerjaannya.",
+    "cue":{"target":[0,1.53,0],"width":4.72,"moves":{"Piko":{"to":[-0.73,0,0.28],"gesture":"shake","tilt":9},"Embun":{"to":[-1.27,3.05,-0.55],"jump":0.34},"Dahlia":{"to":[1.1,0,-0.16],"scale":1.33}},"effect":"spark","source":"Dahlia","sound":"pop","mood":"tense"}},
+    {"id":4,"action":"Piko berputar mengejar awan ke kiri. Awan kabur lagi ke kanan sambil menetes.","camera":"Orbit lebar sepanjang jalur roda.","narration":"Piko mengejar si pencuri sampai ujung taman.",
+    "cue":{"target":[-0.16,1.4,0],"width":4.96,"moves":{"Piko":{"to":[-1.29,0,0.39],"gesture":"spin","yaw":-36},"Embun":{"to":[1.14,2.76,0.06],"jump":0.45,"tilt":-10}},"effect":"rain","source":"Embun","sound":"whoosh","mood":"tense"}},
+    {"id":5,"action":"Piko meluncur ke kanan, melompat untuk menangkap awan. Awan melambat dan turun.","camera":"Orbit mendekati kedua wajah saat hampir bertemu.","narration":"Tunggu dulu! Airnya dari mana, sih?",
+    "cue":{"target":[0.05,1.45,0],"width":4.36,"moves":{"Piko":{"to":[0.22,0,0.45],"jump":0.51,"gesture":"wave","yaw":17},"Embun":{"to":[0.61,2.42,0.15],"tilt":9}},"effect":"none","sound":"whoosh","mood":"tense"}},
+    {"id":6,"action":"Piko diam di bawah awan dan mendongak. Awan menggembung, bergetar, lalu miring.","camera":"Orbit dekat dari sisi bunga ke mata Piko.","narration":"Awan kecil itu berhenti. Lalu, menarik napas.",
+    "cue":{"target":[0.23,1.65,0],"width":3.36,"moves":{"Piko":{"to":[0.21,0,0.4],"gesture":"nod","tilt":4},"Embun":{"to":[0.20,2.82,0.30],"scale":1.43,"gesture":"shake","tilt":-6}},"effect":"none","sound":"none","mood":"tense"}},
+    {"id":7,"action":"Awan menumpahkan hujan lebat ke kepala Piko. Robot basah kuyup menggoyangkan tubuhnya dan melompat.","camera":"Tarik orbit hingga percikan menyentuh tanah.","narration":"Byur! Sekarang giliran Piko yang disiram.",
+    "cue":{"target":[0.1,1.51,0],"width":4.13,"moves":{"Piko":{"to":[-0.16,0,0.38],"jump":0.34,"tilt":-10,"gesture":"shake"},"Embun":{"to":[-0.15,3.06,0.40],"scale":1.04}},"effect":"rain","source":"Embun","sound":"pop","mood":"playful"}},
+    {"id":8,"action":"Piko yang mengilap kembali ke samping bunga dan melambaikan tangan. Awan kecil memantul di atas mereka.","camera":"Orbit ke potret bertiga dan berhenti saat Piko berkilau.","narration":"Sejak itu, Piko punya jadwal baru. Mandi pagi!",
+    "cue":{"target":[0,1.43,0],"width":4.38,"moves":{"Piko":{"to":[-0.61,0,0.14],"gesture":"wave"},"Embun":{"to":[0.86,2.8,-0.18],"jump":0.35,"scale":0.98},"Dahlia":{"to":[1.1,0,-0.16],"scale":1.44,"tilt":9}},"effect":"spark","source":"Piko","sound":"chime","mood":"playful"}}
+  ]
+}

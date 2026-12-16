@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "request": {
+    "mode": "guided",
+    "idea": "Orbi mendarat di bulan dengan kapsul Luna dan mencoba gravitasi rendah 6 detik silent 1080p",
+    "style": "voxel",
+    "seconds": 6,
+    "voice": "silent",
+    "quality": "full"
+  },
+  "direction": {
+    "style": "voxel",
+    "name": "Voxelverse",
+    "cast": "story",
+    "material": "matte",
+    "lighting": "day",
+    "camera": "isometric",
+    "motion": "stepped",
+    "notes": "Modul kubus, jarak seragam dan tepi tipis.",
+    "evidence": "pilot"
+  },
+  "video": {
+    "seconds": 6,
+    "quality": "full",
+    "ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 180
+  },
+  "audio": {
+    "voice": "silent",
+    "captions": "none"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "role": "hook",
+      "startFrame": 0,
+      "endFrame": 59,
+      "maxWords": 0
+    },
+    {
+      "id": 2,
+      "role": "action",
+      "startFrame": 60,
+      "endFrame": 119,
+      "maxWords": 0
+    },
+    {
+      "id": 3,
+      "role": "payoff",
+      "startFrame": 120,
+      "endFrame": 179,
+      "maxWords": 0
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "miniature",
+  "name": "Premium Miniature",
+  "command": "/animation-miniature",
+  "version": "1.0.0",
+  "compatibleEngine": {
+    "min": "1.7.0",
+    "max": "1.x"
+  },
+  "description": "Crafted scale-model diorama aesthetic with satin materials, fine rivet/joint accents, layered scenery, and smooth orbital motion.",
+  "notes": "Tekstur maket, sambungan kecil, jalur gerak bersih.",
+  "evidence": "demo",
+  "defaults": {
+    "material": "satin",
+    "lighting": "warm",
+    "camera": "orbit",
+    "motion": "natural"
+  },
+  "engine": {
+    "geometry": {
+      "mode": "smooth",
+      "depthScale": 1,
+      "bevelRatio": 0.48,
+      "bevelSteps": 0,
+      "rodSides": 0,
+      "faceForwardOffset": 0,
+      "detailAccents": ["robot-rivets"]
+    },
+    "rendering": {
+      "shader": "pbr",
+      "materialRoughness": null,
+      "materialMetalness": null
+    }
+  },
+  "creativeGuidance": {
+    "artDirection": "Refined tabletop scale-model maquette with believable structural joints, satin reflections, warm key light, and clean blocking.",
+    "characterDesign": "Balanced miniature proportions with crisp fasteners, collars, straps, and tidy limb hinges.",
+    "geometryRules": "Use fine beveled boxes (edge 0.02-0.06), smooth cylinders, and small connector pins to suggest crafted scale models.",
+    "materialPreferences": "Satin finish (roughness ~0.36, metalness ~0.08) giving gentle specular highlights on curved edges.",
+    "textureDirection": "Fine ground grain on terrain paired with clean painted-maquette color blocks.",
+    "colorPalette": ["#FFF4D9", "#BC935F", "#1667C1", "#47B875", "#182940"],
+    "lightingPreferences": "Warm directional sunlight with soft golden fill and readable grounded shadows.",
+    "environmentGuidance": "Layered foreground, midground, and background miniature architecture or nature with clear focal pathways.",
+    "cameraPreferences": "Smooth gentle orbit revealing depth parallax across diorama layers.",
+    "animationBehavior": "Measured, natural physical motion with steady trajectories and controlled gestures.",
+    "motionCharacteristics": "Smooth ease-in-out curve (engine motion: natural).",
+    "performanceConsiderations": "Keep fine accent parts within the 256-shape custom model budget and 900-shape environment budget.",
+    "visualQaGuidance": "Inspect orbital parallax edges for accidental foreground occlusion and verify crisp grounded shadows.",
+    "examples": [
+      "/animation-miniature Buatkan animasi kota kecil di dalam akuarium selama 30 detik.",
+      "/animation-miniature Create a 15-second miniature train station story at golden hour."
+    ],
+    "guideFile": "GUIDE.md"
+  },
+  "capabilities": {
+    "engineEnforced": [
+      "Smooth multi-step beveled geometry and built-in miniature rivet accents in build_glb.py",
+      "Satin PBR material preset (roughness 0.36, metalness 0.08)",
+      "Warm lighting palette and orbital camera curve in world.tsx",
+      "Smooth natural ease-in-out motion curve in world.tsx"
+    ],
+    "agentGuided": [
+      "Scale-model joint/seam detailing in custom model JSON recipes",
+      "Three-layer miniature diorama composition (foreground/midground/background)",
+      "Measured realistic choreography and golden-hour palette harmony"
+    ],
+    "plannedForV172": [
+      "Optional tilt-shift depth-of-field post-processing pass",
+      "Micro-grain painted wood/resin bump texture maps",
+      "Warm practical miniature lamp point lights"
+    ]
+  },
+  "assets": [
+    "GUIDE.md"
+  ]
+}

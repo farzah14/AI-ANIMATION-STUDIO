@@ -1,0 +1,41 @@
+{
+  "id": "clay",
+  "version": "1.1.1",
+  "geometry": {
+    "mode": "smooth",
+    "depthScale": 1,
+    "bevelRatio": 0.48,
+    "bevelSteps": 0,
+    "rodSides": 0,
+    "faceForwardOffset": 0,
+    "detailAccents": [],
+    "organicSculpt": 0.016,
+    "roundTips": true,
+    "terrainStyle": "clay-diorama"
+  },
+  "rendering": {
+    "shader": "pbr",
+    "materialRoughness": 0.64,
+    "materialMetalness": 0.0,
+    "clayMicroSurface": {
+      "enabled": true,
+      "bumpScale": 0.27,
+      "roughnessVariation": 0.18,
+      "fingerprintScale": 0.92,
+      "subsurface": 0.28,
+      "seed": 172
+    },
+    "lightingProfile": "clay-diorama"
+  },
+  "motion": {
+    "squashStretch": {
+      "enabled": true,
+      "intensity": 0.22,
+      "anticipation": 0.09,
+      "stretch": 0.12,
+      "rebound": 0.065,
+      "settleFraction": 0.24,
+      "preserveVolume": true
+    }
+  }
+}

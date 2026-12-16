@@ -1,0 +1,13 @@
+{
+  "idea": "Orbi mencari benih bintang di bulan, membangunkannya di kebun, lalu membawa cahayanya pulang.",
+  "mode": "advanced",
+  "style": "miniature",
+  "cast": "mascot",
+  "quality": "full",
+  "seconds": 13,
+  "voice": "silent",
+  "ratio": "9:16",
+  "fps": 30,
+  "camera": "push",
+  "lighting": "warm"
+}

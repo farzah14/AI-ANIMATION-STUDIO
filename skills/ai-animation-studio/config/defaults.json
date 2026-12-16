@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "product": "ai-animation-studio",
+  "version": "1.7.2",
+  "profile": {
+    "selected": "auto",
+    "custom": {}
+  },
+  "voiceover": {
+    "defaultProvider": "silent",
+    "defaultLanguage": "id",
+    "defaultProfile": "standard"
+  },
+  "paths": {
+    "projectsDir": null,
+    "outputDir": null,
+    "cacheDir": null,
+    "executables": {
+      "node": null,
+      "npm": null,
+      "python": null,
+      "uv": null,
+      "blender": null,
+      "ffmpeg": null,
+      "ffprobe": null,
+      "browser": null
+    }
+  },
+  "privacy": {
+    "telemetry": false,
+    "allowExternalServices": false
+  }
+}

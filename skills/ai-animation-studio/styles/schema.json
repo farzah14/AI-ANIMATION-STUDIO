@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Animation Studio Style Pack Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "command",
+    "version",
+    "compatibleEngine",
+    "description",
+    "notes",
+    "evidence",
+    "defaults",
+    "engine",
+    "creativeGuidance",
+    "capabilities",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "command": { "type": "string", "pattern": "^/[a-z][a-z0-9-]{1,31}$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "compatibleEngine": {
+      "type": "object",
+      "required": ["min"],
+      "properties": {
+        "min": { "type": "string" },
+        "max": { "type": ["string", "null"] }
+      }
+    },
+    "description": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "notes": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "evidence": { "enum": ["demo", "pilot", "static"] },
+    "defaults": {
+      "type": "object",
+      "required": ["material", "lighting", "camera", "motion"],
+      "properties": {
+        "material": { "enum": ["clay", "satin", "matte", "metal", "toon", "paper"] },
+        "lighting": { "enum": ["soft", "warm", "sunset", "day", "cool"] },
+        "camera": { "enum": ["push", "orbit", "isometric", "follow", "fixed"] },
+        "motion": { "enum": ["spring", "natural", "stepped", "precise"] }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["geometry", "rendering"],
+      "properties": {
+        "geometry": {
+          "type": "object",
+          "required": ["mode", "depthScale", "bevelRatio", "bevelSteps", "rodSides", "faceForwardOffset", "detailAccents"],
+          "properties": {
+            "mode": { "enum": ["smooth", "faceted", "voxel"] },
+            "depthScale": { "type": "number", "minimum": 0.05, "maximum": 2 },
+            "bevelRatio": { "type": "number", "minimum": 0.01, "maximum": 0.5 },
+            "bevelSteps": { "type": "integer", "minimum": 0, "maximum": 8 },
+            "rodSides": { "type": "integer", "minimum": 0, "maximum": 32 },
+            "faceForwardOffset": { "type": "number", "minimum": -0.1, "maximum": 0.2 },
+            "detailAccents": {
+              "type": "array",
+              "items": { "enum": ["robot-cutaway", "stage-cutaway-ring", "robot-rivets", "cel-ink-visor", "cinematic-foreground-foliage"] }
+            },
+            "organicSculpt": { "type": "number", "minimum": 0, "maximum": 0.06 },
+            "roundTips": { "type": "boolean" },
+            "terrainStyle": { "enum": ["default", "clay-diorama", "voxel-terraced"] },
+            "terrainGrid": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["cellSize", "stepHeight"],
+              "properties": {
+                "cellSize": { "type": "number", "minimum": 0.125, "maximum": 1 },
+                "stepHeight": { "type": "number", "minimum": 0.01, "maximum": 1 }
+              }
+            }
+          },
+          "if": { "required": ["terrainStyle"], "properties": { "terrainStyle": { "const": "voxel-terraced" } } },
+          "then": { "required": ["terrainGrid"], "properties": { "mode": { "const": "voxel" } } },
+          "else": { "not": { "required": ["terrainGrid"] } },
+          "$comment": "The registry also checks that voxel-terraced declares compatibleEngine.min >= 1.7.2."
+        },
+        "rendering": {
+          "type": "object",
+          "required": ["shader"],
+          "properties": {
+            "shader": { "enum": ["pbr", "toon"] },
+            "materialRoughness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "materialMetalness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "clayMicroSurface": {
+              "type": ["object", "null"],
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "bumpScale": { "type": "number", "minimum": 0, "maximum": 1 },
+                "roughnessVariation": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                "fingerprintScale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+                "subsurface": { "type": "number", "minimum": 0, "maximum": 1 },
+                "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 }
+              }
+            },
+            "lightingProfile": { "enum": ["default", "clay-diorama"] }
+          }
+        },
+        "motion": {
+          "type": ["object", "null"],
+          "properties": {
+            "squashStretch": {
+              "type": ["object", "null"],
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "intensity": { "type": "number", "minimum": 0, "maximum": 0.45 },
+                "anticipation": { "type": "number", "minimum": 0, "maximum": 0.25 },
+                "stretch": { "type": "number", "minimum": 0, "maximum": 0.35 },
+                "rebound": { "type": "number", "minimum": 0, "maximum": 0.2 },
+                "settleFraction": { "type": "number", "minimum": 0, "maximum": 0.45 },
+                "preserveVolume": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "creativeGuidance": {
+      "type": "object",
+      "required": [
+        "artDirection",
+        "characterDesign",
+        "geometryRules",
+        "materialPreferences",
+        "textureDirection",
+        "colorPalette",
+        "lightingPreferences",
+        "environmentGuidance",
+        "cameraPreferences",
+        "animationBehavior",
+        "motionCharacteristics",
+        "performanceConsiderations",
+        "visualQaGuidance",
+        "examples",
+        "guideFile"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["engineEnforced", "agentGuided", "plannedForV172"]
+    },
+    "assets": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

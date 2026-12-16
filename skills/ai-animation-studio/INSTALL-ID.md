@@ -17,21 +17,23 @@ Anda cukup memasang engine dan cache dependency satu kali. Menambah atau menghap
 
 ### Agent Skills lewat npx
 
-Siapkan Node.js 22+, npm dan npx. Gunakan folder lokal `ai-animation-studio/` yang berisi `SKILL.md`. URL publik resmi belum tersedia. Pilih satu metode per target. Jangan menimpa instalasi Smart Installer dengan npx atau sebaliknya.
+Repositori GitHub menyediakan satu skill utama dan 16 pintasan. Siapkan Node.js 22+, npm dan npx. Jalankan dari proyek tujuan dan ganti `claude-code` dengan ID agen pilihan. Periksa tujuan sebelum memasang. Jika ada konflik dengan Smart Installer atau metode lain, berhenti agar instalasi lama tetap utuh.
 
-Untuk pemasangan global, jalankan dari **folder induk** `ai-animation-studio/`, pilih agen yang Anda gunakan dan tinjau lokasi tujuan.
-
-~~~sh
-npx skills@1.11.0 add ./ai-animation-studio -g --copy
-~~~
-
-Untuk lingkup proyek, termasuk agen khusus proyek seperti Eve dan PromptScript, jalankan dari **proyek tujuan** tanpa `-g`. Ganti contoh berikut dengan path absolut folder sumber dan pilih agen.
+Pilih **satu** perintah. Contoh pertama memasang core saja dengan delapan gaya dan akses bahasa natural.
 
 ~~~sh
-npx skills@1.11.0 add "/lokasi/sumber/ai-animation-studio" --copy
+npx skills@1.11.0 add farzah14/AI-ANIMATION-STUDIO -a claude-code --copy --skill ai-animation-studio
 ~~~
 
-`skills add` menyalin skill beserta delapan gaya. Perintah ini tidak menjalankan Smart Installer, tidak menjamin tersedianya slash command, dan tidak menyiapkan Blender, FFmpeg atau cache engine. Buka sesi baru dan minta agen menunjukkan lokasi skill. Coba “Buat cerita gaya Clay tentang kelinci yang menemukan bunga” atau “Buat cerita gaya Voxelverse tentang robot yang menanam pohon”. Penemuan skill bergantung pada agen.
+Contoh kedua memasang core dan 16 pintasan untuk satu agen. Tanda `'*'` memilih semua skill dalam sumber tersebut.
+
+~~~sh
+npx skills@1.11.0 add farzah14/AI-ANIMATION-STUDIO -a claude-code --copy --skill '*'
+~~~
+
+Kedua contoh membuat salinan di proyek. Untuk global, tambahkan `-g` jika didukung. Ganti `--copy` dengan `--symlink` untuk meminta tautan ke satu salinan bersama jika didukung. Jika hanya memasang satu pintasan, gunakan perintah core pada agen dan lingkup yang sama. Pintasan memerlukan core terpasang dan tidak mengunduhnya otomatis.
+
+Pemasangan ini tidak menjalankan Smart Installer atau menyiapkan Blender, FFmpeg dan cache engine. Buka sesi baru dan minta agen menunjukkan lokasi skill. Coba “Buat cerita gaya Clay tentang kelinci yang menemukan bunga” atau “Buat cerita gaya Voxelverse tentang robot yang menanam pohon”. Daftar CLI menunjukkan skill yang tersedia. Tampilan `/` bergantung pada aplikasi.
 
 ### Prasyarat render untuk kedua metode
 

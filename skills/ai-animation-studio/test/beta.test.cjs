@@ -122,3 +122,45 @@ test('take keeps executable links local and excludes build cache',t=>{
   assert.equal(fs.realpathSync(path.join(dest,'.bin','tool')),path.join(dest,'cli'));
   fs.accessSync(path.join(dest,'cli'),fs.constants.X_OK);
 });
+
+test('CLI animation-render discovers projects only when no target is supplied',t=>{
+  const {cwd:tempDir,run,write}=sandbox(t);
+  const cwd=fs.realpathSync(tempDir);
+  const route=(target='')=>{
+    const result=run('route',`/animation-render ${target}`);
+    assert.equal(result.status,0,result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const ready=(target,expected)=>{
+    const result=route(target);
+    assert.equal(result.status,'render_ready');
+    assert.equal(result.action,'render');
+    assert.equal(result.targetDir,path.join(cwd,expected));
+  };
+  const empty=route();
+  assert.equal(empty.status,'clarification_needed');
+  assert.deepEqual(empty.candidates,[]);
+
+  fs.mkdirSync(path.join(cwd,'A'));
+  write('A/storyboard.json',{});
+  ready('','A');
+  ready('A','A');
+  fs.mkdirSync(path.join(cwd,'incomplete'));
+  write('incomplete/brief.json',{});
+  for(const target of ['B','lanjutkan proyek B','incomplete']){
+    const result=route(target);
+    assert.equal(result.status,'invalid_project',target);
+    assert.equal(result.ok,false);
+    assert.equal(result.action,undefined);
+    assert.equal(result.targetDir,path.join(cwd,target));
+  }
+
+  fs.mkdirSync(path.join(cwd,'Take dua'));
+  write('Take dua/brief.json',{});
+  write('Take dua/cerita.json',{});
+  const multiple=route();
+  assert.equal(multiple.status,'clarification_needed');
+  assert.deepEqual(multiple.candidates.map(c=>c.name).sort(),['A','Take dua']);
+  ready('Take dua','Take dua');
+  ready('A','A');
+});

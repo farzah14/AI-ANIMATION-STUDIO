@@ -2,21 +2,23 @@
 
 ### Agent Skills via npx
 
-Use Node.js 22+, npm and npx with a local `ai-animation-studio/` folder containing `SKILL.md`. No official public URL is available yet. Choose one method per target. Never install over a copy managed by the other method.
+The GitHub repository provides one core skill and 16 shortcuts. Use Node.js 22+, npm and npx. Run from the destination project and replace `claude-code` with your chosen agent ID. Check destinations first. Stop if any entry conflicts with Smart Installer or another installation method.
 
-For a global install, run this from the **parent directory** of `ai-animation-studio/`, select your agent and review the destination.
-
-~~~sh
-npx skills@1.11.0 add ./ai-animation-studio -g --copy
-~~~
-
-For project scope, including project-only agents such as Eve and PromptScript, run from the **destination project** without `-g`. Substitute the absolute source folder path and select your agent.
+Choose **one** command. The first installs only the core with all eight styles and natural-language access.
 
 ~~~sh
-npx skills@1.11.0 add "/path/to/ai-animation-studio" --copy
+npx skills@1.11.0 add farzah14/AI-ANIMATION-STUDIO -a claude-code --copy --skill ai-animation-studio
 ~~~
 
-`skills add` copies the skill and all eight packs. It does not run Smart Installer, guarantee slash commands, or set up Blender, FFmpeg or the engine cache. Start a new session and ask your agent to locate the skill. Try “Plan a Clay story about a rabbit discovering a flower” or “Plan a Voxelverse story about a robot planting a tree”. Discovery depends on the agent.
+The second installs the core and 16 shortcuts for one agent. The quoted `'*'` selects every skill in this source.
+
+~~~sh
+npx skills@1.11.0 add farzah14/AI-ANIMATION-STUDIO -a claude-code --copy --skill '*'
+~~~
+
+Both examples copy into the project. Add `-g` for global scope where supported. Replace `--copy` with `--symlink` to request links to a shared copy where supported. If you installed just a shortcut, run the core command for the same agent and scope. Shortcuts require the installed core and never download it automatically.
+
+This installation skips Smart Installer and leaves Blender, FFmpeg and engine cache setup separate. Start a new session and ask your agent to locate the skill. Try “Plan a Clay story about a rabbit discovering a flower” or “Plan a Voxelverse story about a robot planting a tree”. The CLI lists available skills. Slash menu visibility depends on the host application.
 
 ### Render prerequisites for both methods
 

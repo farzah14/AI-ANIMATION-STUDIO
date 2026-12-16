@@ -260,8 +260,8 @@ function routeCommand(rawInput, options = {}) {
     };
   }
   if (parsed.command === '/animation-render') {
-    const explicitTarget = parsed.args ? path.resolve(options.projectDir || process.cwd(), parsed.args) : null;
-    if (explicitTarget && fs.existsSync(explicitTarget)) {
+    if (parsed.args) {
+      const explicitTarget = path.resolve(options.projectDir || process.cwd(), parsed.args);
       const valid = fs.existsSync(path.join(explicitTarget, 'storyboard.json')) ||
         (fs.existsSync(path.join(explicitTarget, 'brief.json')) && fs.existsSync(path.join(explicitTarget, 'cerita.json')));
       if (!valid) {
